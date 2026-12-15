@@ -1,4 +1,4 @@
-# winthreat: ATT&CK-mapped detection engineering on Windows event logs
+# Winthreat: ATT&CK-mapped detection engineering on Windows event logs
 
 A small, reproducible detection-engineering pipeline. It parses real Windows event logs (EVTX), loads them
 into SQLite, runs **12 Sigma-style detection rules mapped to MITRE ATT&CK**, adds an **Isolation Forest
@@ -36,8 +36,7 @@ Behavioural model (Isolation Forest)
 
 AUC 0.3378. At the p99 training threshold, it flags 21.4% of attack samples at a 3.52% false-positive rate per event and finds 17 samples missed by the rules.
 
-The honest reading: the rule-based detections are precise but narrow. The Isolation Forest provides an additional triage signal, but its low AUC indicates poor discrimination on the current evaluation dataset. Its threshold-dependent false-positive rate should be considered before using it for alerts.
-
+The honest reading: The rule-based detections are precise but narrow. The Isolation Forest did not generalise: its AUC of 0.34 is below chance, meaning it ranked attack process events as less anomalous than events from a held-out clean machine. With only 92 training events, it should not be used for alerting. It is kept in the repo as a documented negative result.
 ## Pipeline
 
 ```
@@ -66,7 +65,7 @@ bash scripts/build_db.sh          # parse EVTX into data/events.db (about 10-15 
 bash scripts/run_eval.sh          # tests, rule evaluation, ML evaluation, writes reports/results.md
 sqlite3 data/events.db < sql/hunting_queries.sql
 ```
-
+The two large Sysmon baselines are time-boxed, so the benign event count varies by machine (56,925 on the author's final run).
 Or with Docker: `docker build -t winthreat .` then run it with `datasets/` and `data/` mounted (see the Dockerfile comment).
 
 ## Limitations (read these before quoting any number)
