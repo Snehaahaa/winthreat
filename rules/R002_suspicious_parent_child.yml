@@ -1,0 +1,21 @@
+id: R002
+title: Script host, Office app or WMI provider spawning a shell or LOLBin
+attack: [T1204.002, T1047, T1218]
+tactic: Execution
+level: high
+description: >
+  Office, mshta, wscript/cscript or WmiPrvSE starting cmd, PowerShell, rundll32, regsvr32 or an
+  executable from a user-writable path. A classic initial-access / WMI lateral-movement pattern.
+logsource: {event_id: [1, 4688]}
+detection:
+  sysmon_parent:
+    ParentImage|endswith: ['\winword.exe', '\excel.exe', '\powerpnt.exe', '\outlook.exe', '\mshta.exe', '\wscript.exe', '\cscript.exe', '\wmiprvse.exe']
+  sysmon_child:
+    Image|endswith: ['\cmd.exe', '\powershell.exe', '\rundll32.exe', '\regsvr32.exe', '\schtasks.exe', '\calc.exe', '\whoami.exe', '\net.exe', '\net1.exe']
+  sec_parent:
+    ParentProcessName|endswith: ['\winword.exe', '\excel.exe', '\powerpnt.exe', '\outlook.exe', '\mshta.exe', '\wscript.exe', '\cscript.exe', '\wmiprvse.exe']
+  sec_child:
+    NewProcessName|endswith: ['\cmd.exe', '\powershell.exe', '\rundll32.exe', '\regsvr32.exe', '\schtasks.exe', '\calc.exe', '\whoami.exe', '\net.exe', '\net1.exe']
+  condition: (sysmon_parent and sysmon_child) or (sec_parent and sec_child)
+eval:
+  target_files: ['mshta', 'wmi', 'dcom', 'winword', 'excel', 'macro']

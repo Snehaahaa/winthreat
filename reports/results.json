@@ -1,0 +1,229 @@
+{
+  "events": {
+    "attack": 7840,
+    "benign_by_host": {
+      "WIN-VR474TJ38H3": 118,
+      "DESKTOP-A8CALR3": 31782,
+      "evtx-PC": 25025
+    }
+  },
+  "attack_files_total": 275,
+  "attack_files_with_alert": 84,
+  "attack_files_with_alert_excluding_R006": 57,
+  "coverage_by_tactic": {
+    "AutomatedTestingTools": {
+      "files": 8,
+      "with_alert": 5
+    },
+    "Command and Control": {
+      "files": 6,
+      "with_alert": 1
+    },
+    "Credential Access": {
+      "files": 37,
+      "with_alert": 20
+    },
+    "Defense Evasion": {
+      "files": 36,
+      "with_alert": 4
+    },
+    "Discovery": {
+      "files": 11,
+      "with_alert": 4
+    },
+    "Execution": {
+      "files": 34,
+      "with_alert": 12
+    },
+    "Lateral Movement": {
+      "files": 47,
+      "with_alert": 17
+    },
+    "Other": {
+      "files": 8,
+      "with_alert": 2
+    },
+    "Persistence": {
+      "files": 22,
+      "with_alert": 6
+    },
+    "Privilege Escalation": {
+      "files": 66,
+      "with_alert": 13
+    }
+  },
+  "per_rule": [
+    {
+      "id": "R001",
+      "title": "Suspicious PowerShell command line (encoded, hidden or download cradle)",
+      "attack": [
+        "T1059.001",
+        "T1027"
+      ],
+      "level": "high",
+      "target_files": 12,
+      "target_hits": 1,
+      "target_recall": 0.083,
+      "attack_files_fired": 7,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R002",
+      "title": "Script host, Office app or WMI provider spawning a shell or LOLBin",
+      "attack": [
+        "T1204.002",
+        "T1047",
+        "T1218"
+      ],
+      "level": "high",
+      "target_files": 13,
+      "target_hits": 4,
+      "target_recall": 0.308,
+      "attack_files_fired": 10,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R003",
+      "title": "Signed binary proxy execution with remote or script payload",
+      "attack": [
+        "T1218.005",
+        "T1218.010",
+        "T1218.011",
+        "T1105"
+      ],
+      "level": "high",
+      "target_files": 24,
+      "target_hits": 8,
+      "target_recall": 0.333,
+      "attack_files_fired": 14,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R004",
+      "title": "Suspicious process access to LSASS memory",
+      "attack": [
+        "T1003.001"
+      ],
+      "level": "high",
+      "target_files": 17,
+      "target_hits": 8,
+      "target_recall": 0.471,
+      "attack_files_fired": 13,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R005",
+      "title": "Scheduled task created to run a script host, LOLBin or user-writable binary",
+      "attack": [
+        "T1053.005"
+      ],
+      "level": "medium",
+      "target_files": 7,
+      "target_hits": 4,
+      "target_recall": 0.571,
+      "attack_files_fired": 6,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R006",
+      "title": "Windows event log cleared",
+      "attack": [
+        "T1070.001"
+      ],
+      "level": "high",
+      "target_files": 3,
+      "target_hits": 3,
+      "target_recall": 1.0,
+      "attack_files_fired": 28,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R007",
+      "title": "Credential dumping tooling on the command line",
+      "attack": [
+        "T1003.002",
+        "T1003.003",
+        "T1003.001"
+      ],
+      "level": "high",
+      "target_files": 14,
+      "target_hits": 0,
+      "target_recall": 0.0,
+      "attack_files_fired": 3,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R008",
+      "title": "Autorun registry key set to launch a script host, LOLBin or user-writable file",
+      "attack": [
+        "T1547.001"
+      ],
+      "level": "medium",
+      "target_files": 3,
+      "target_hits": 2,
+      "target_recall": 0.667,
+      "attack_files_fired": 6,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R009",
+      "title": "Service installed or PsExec-style remote execution",
+      "attack": [
+        "T1569.002",
+        "T1021.002",
+        "T1543.003"
+      ],
+      "level": "high",
+      "target_files": 6,
+      "target_hits": 3,
+      "target_recall": 0.5,
+      "attack_files_fired": 7,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R010",
+      "title": "Burst-style reconnaissance command (whoami /all, net group, nltest, systeminfo)",
+      "attack": [
+        "T1033",
+        "T1087",
+        "T1482",
+        "T1082"
+      ],
+      "level": "low",
+      "target_files": 12,
+      "target_hits": 1,
+      "target_recall": 0.083,
+      "attack_files_fired": 7,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R011",
+      "title": "PowerShell script block with credential-theft or in-memory abuse keywords",
+      "attack": [
+        "T1059.001",
+        "T1003",
+        "T1562.001"
+      ],
+      "level": "high",
+      "target_files": 5,
+      "target_hits": 2,
+      "target_recall": 0.4,
+      "attack_files_fired": 2,
+      "benign_alerts": {}
+    },
+    {
+      "id": "R012",
+      "title": "Directory replication request by a non-computer account (DCSync pattern)",
+      "attack": [
+        "T1003.006"
+      ],
+      "level": "high",
+      "target_files": 2,
+      "target_hits": 1,
+      "target_recall": 0.5,
+      "attack_files_fired": 1,
+      "benign_alerts": {}
+    }
+  ],
+  "total_benign_alerts": 0
+}

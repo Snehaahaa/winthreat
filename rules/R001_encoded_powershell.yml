@@ -1,0 +1,17 @@
+id: R001
+title: Suspicious PowerShell command line (encoded, hidden or download cradle)
+attack: [T1059.001, T1027]
+tactic: Execution
+level: high
+description: >
+  PowerShell started with an encoded command, a hidden window plus no-profile flags, or an in-line
+  download/execute cradle. Legitimate admin scripts rarely combine these.
+logsource: {event_id: [1, 4688]}
+detection:
+  ps:
+    CommandLine|contains: [powershell, pwsh]
+  enc:
+    CommandLine|contains: [' -enc ', ' -encodedcommand', ' -e ', 'frombase64string', 'invoke-expression', 'iex (', 'iex(', 'downloadstring', 'downloadfile', 'net.webclient', '-nop', '-noni', '-w hidden', '-windowstyle hidden', '-exec bypass', '-executionpolicy bypass']
+  condition: ps and enc
+eval:
+  target_files: ['powershell', 'psinject', 'sharpshooter', 'edrtesting']

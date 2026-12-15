@@ -1,0 +1,15 @@
+id: R010
+title: Burst-style reconnaissance command (whoami /all, net group, nltest, systeminfo)
+attack: [T1033, T1087, T1482, T1082]
+tactic: Discovery
+level: low
+description: >
+  Single-event heuristic for account, domain and host discovery commands. Low confidence on its own;
+  intended to be combined with other alerts on the same host.
+logsource: {event_id: [1, 4688]}
+detection:
+  cli:
+    CommandLine|re: ['whoami(\.exe)?"?\s+/(all|priv|groups)', 'net1?(\.exe)?\s+(group|localgroup|user)\s+.*(admin|domain)', 'nltest.*(/dclist|/domain_trusts)', 'systeminfo', 'quser', 'query\s+user', 'dsquery']
+  condition: cli
+eval:
+  target_files: ['discovery', 'whoami', 'enum', 'recon']

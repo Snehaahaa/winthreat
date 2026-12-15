@@ -1,0 +1,15 @@
+id: R006
+title: Windows event log cleared
+attack: [T1070.001]
+tactic: Defense Evasion
+level: high
+description: Security log cleared (1102), System log cleared (104), or wevtutil cl run.
+logsource: {event_id: [1, 4688, 1102, 104]}
+detection:
+  cleared:
+    event_id: [1102, 104]
+  cli:
+    CommandLine|re: ['wevtutil(\.exe)?"?\s+(cl|clear-log)\b']
+  condition: cleared or cli
+eval:
+  target_files: ['1102', '_104_', 'cleared', 'log_clear']

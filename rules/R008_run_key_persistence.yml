@@ -1,0 +1,17 @@
+id: R008
+title: Autorun registry key set to launch a script host, LOLBin or user-writable file
+attack: [T1547.001]
+tactic: Persistence
+level: medium
+description: >
+  Registry value set under Run/RunOnce (or Winlogon Shell/Userinit) pointing at cmd, PowerShell,
+  mshta, rundll32, regsvr32, wscript/cscript or a path under Temp, ProgramData, AppData or Public.
+logsource: {event_id: [13]}
+detection:
+  key:
+    TargetObject|re: ['\\currentversion\\run(once)?\\', '\\winlogon\\(shell|userinit)']
+  payload:
+    Details|re: ['(cmd|powershell|mshta|rundll32|regsvr32|wscript|cscript)(\.exe)?\b', '\\temp\\', 'programdata', '\\users\\public', '\\appdata\\']
+  condition: key and payload
+eval:
+  target_files: ['run_?key', 'autorun', 'winlogon']

@@ -1,0 +1,23 @@
+id: R009
+title: Service installed or PsExec-style remote execution
+attack: [T1569.002, T1021.002, T1543.003]
+tactic: Lateral Movement
+level: high
+description: >
+  A new service (7045/4697) whose image path runs cmd/PowerShell, uses a UNC path or %COMSPEC%, or a
+  process image named like PsExec/PAExec's service binary, or the Service Control Manager
+  (services.exe) directly spawning cmd.exe or powershell.exe, which is how PsExec-style tools run payloads.
+logsource: {event_id: [1, 7045, 4697]}
+detection:
+  svc:
+    ImagePath|re: ['%comspec%', 'cmd(\.exe)?\s+/c', 'powershell', '^\\\\\\\\', '\\\\admin\$', 'psexe(c|svc)', 'paexe']
+  svc_evt:
+    ServiceFileName|re: ['%comspec%', 'cmd(\.exe)?\s+/c', 'powershell', '^\\\\\\\\', '\\\\admin\$', 'psexe(c|svc)', 'paexe']
+  proc:
+    Image|endswith: ['\psexesvc.exe', '\paexec.exe', '\remcom.exe']
+  scm_shell:
+    ParentImage|endswith: '\services.exe'
+    Image|endswith: ['\cmd.exe', '\powershell.exe']
+  condition: svc or svc_evt or proc or scm_shell
+eval:
+  target_files: ['psexec', '7045', '4697', 'remote_?svc', 'service_creat']

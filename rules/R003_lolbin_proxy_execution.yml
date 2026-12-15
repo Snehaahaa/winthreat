@@ -1,0 +1,23 @@
+id: R003
+title: Signed binary proxy execution with remote or script payload
+attack: [T1218.005, T1218.010, T1218.011, T1105]
+tactic: Defense Evasion
+level: high
+description: >
+  regsvr32 /i:http or scrobj.dll, mshta with a URL or .hta, rundll32 running javascript: or a URL
+  handler, and certutil/bitsadmin used to fetch files.
+logsource: {event_id: [1, 4688]}
+detection:
+  regsvr32:
+    CommandLine|contains: ['scrobj.dll', '/i:http', '/i:\\']
+  mshta:
+    CommandLine|contains: ['mshta']
+    CommandLine|re: ['mshta(\.exe)?"?\s+("?(https?:|\\\\)|.*\.hta)']
+  rundll32:
+    CommandLine|contains: ['rundll32']
+    CommandLine|re: ['javascript:', 'url\.dll,\s*(OpenURL|FileProtocolHandler)', 'zipfldr\.dll,\s*RouteTheCall', 'mshtml,\s*RunHTMLApplication']
+  fetch:
+    CommandLine|re: ['certutil.*(-urlcache|-decode|-verifyctl)', 'bitsadmin.*(/transfer|/addfile|/setnotifycmdline)']
+  condition: regsvr32 or mshta or rundll32 or fetch
+eval:
+  target_files: ['lolbin', 'lolbas', 'regsvr32', 'mshta', 'rundll32', 'certutil', 'bitsadmin', 'msxsl', '_cpl']

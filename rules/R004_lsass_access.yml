@@ -1,0 +1,23 @@
+id: R004
+title: Suspicious process access to LSASS memory
+attack: [T1003.001]
+tactic: Credential Access
+level: high
+description: >
+  A process opens lsass.exe with a high-risk GrantedAccess mask (memory read / full access), the
+  pattern used by Mimikatz, procdump and similar credential dumpers. Common security products and
+  system processes are excluded. The Dropbox install path is allow-listed because it was seen opening
+  lsass during tuning on the Windows 10 baseline (path-based, so a renamed binary elsewhere still alerts).
+logsource: {event_id: [10]}
+detection:
+  target:
+    TargetImage|endswith: '\lsass.exe'
+  mask:
+    GrantedAccess|re: ['^0x0*(1010|1410|1438|143a|1fffff|1f1fff|1f3fff|1f0fff|1ffffb|101ffb|40)$']
+  allow:
+    SourceImage|endswith: ['\msmpeng.exe', '\csrss.exe', '\wininit.exe', '\wmiprvse.exe', '\svchost.exe', '\vmtoolsd.exe', '\services.exe', '\lsm.exe', '\taskmgr.exe', '\msiexec.exe']
+  allow_path:
+    SourceImage|startswith: ['C:\Program Files (x86)\Dropbox\', 'C:\Program Files\Dropbox\']
+  condition: target and mask and not allow and not allow_path
+eval:
+  target_files: ['lsass', 'memdump', 'hashdump', 'dumpert', 'mimikatz']

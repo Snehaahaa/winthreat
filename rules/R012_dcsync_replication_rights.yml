@@ -1,0 +1,18 @@
+id: R012
+title: Directory replication request by a non-computer account (DCSync pattern)
+attack: [T1003.006]
+tactic: Credential Access
+level: high
+description: >
+  Event 4662 on a directory object using the DS-Replication-Get-Changes / -All extended rights by a
+  user account (names not ending in $). Domain controllers replicate with computer accounts, so a user
+  doing it points to DCSync. Needs a DC allowlist in production.
+logsource: {event_id: [4662]}
+detection:
+  repl:
+    Properties|contains: ['1131f6aa-9c07-11d1-f79f-00c04fc2dcd2', '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2', '89e95b76-444d-4c62-991a-0facbeda640c']
+  machine:
+    SubjectUserName|endswith: '$'
+  condition: repl and not machine
+eval:
+  target_files: ['dcsync']

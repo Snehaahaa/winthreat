@@ -1,0 +1,22 @@
+id: R005
+title: Scheduled task created to run a script host, LOLBin or user-writable binary
+attack: [T1053.005]
+tactic: Persistence
+level: medium
+description: >
+  schtasks /create (or a task-registration event) whose action launches cmd, PowerShell, mshta,
+  rundll32, regsvr32, a URL, or something under Temp, ProgramData or Public.
+logsource: {event_id: [1, 4688, 4698]}
+detection:
+  cli:
+    CommandLine|contains: ['schtasks']
+    CommandLine|re: ['/create']
+  taskevt:
+    TaskContent|contains: ['<Command>']
+  suspicious_cli:
+    CommandLine|re: ['/tr\s+.*(cmd|powershell|mshta|rundll32|regsvr32|wscript|cscript|http|\\temp\\|programdata|\\users\\public|globalroot)']
+  suspicious_evt:
+    TaskContent|re: ['<Command>[^<]*(cmd|powershell|mshta|rundll32|regsvr32|wscript|cscript|\\temp\\|programdata|\\users\\public)']
+  condition: (cli and suspicious_cli) or (taskevt and suspicious_evt)
+eval:
+  target_files: ['schedul', 'schtask', 'atsvc', '4698']

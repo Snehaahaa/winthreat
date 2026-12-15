@@ -1,0 +1,29 @@
+{
+  "train_events": 92,
+  "holdout_benign_events": 142,
+  "attack_events": 1491,
+  "attack_files_with_process_events": 145,
+  "threshold_from_train_p99": 0.5776,
+  "holdout_benign_false_positive_rate": 0.0352,
+  "attack_event_recall_at_threshold": 0.0537,
+  "attack_file_recall_at_threshold": 0.2138,
+  "auc_attack_vs_holdout_benign": 0.3378,
+  "operating_points": {
+    "train_p99": {
+      "holdout_benign_fp_rate": 0.0352,
+      "attack_file_recall": 0.214,
+      "files_found_by_ml_not_by_rules": 17
+    },
+    "train_p95": {
+      "holdout_benign_fp_rate": 0.2254,
+      "attack_file_recall": 0.234,
+      "files_found_by_ml_not_by_rules": 19
+    },
+    "train_p90": {
+      "holdout_benign_fp_rate": 0.5704,
+      "attack_file_recall": 0.683,
+      "files_found_by_ml_not_by_rules": 66
+    }
+  },
+  "attack_files_found_by_rules": 84
+}
